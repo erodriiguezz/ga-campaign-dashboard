@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --background: #d8dee8;
+  --foreground: #1a1d24;
+  --surface: #e8edf4;
+  --surface-elevated: #eef2f7;
+  --muted: #5a6270;
+  --border: #b7c0ce;
+  --accent: #1a73e8;
+  --accent-soft: #c9dbf8;
+  --accent-strong: #0b57d0;
+  --danger: #c5221f;
+  --warning: #b06000;
+  --success: #137333;
+  --sidebar: #cfd6e2;
+  --sidebar-hover: #bfc8d8;
+  --table-header: #c5cddc;
+  --row-hover: #d4e3f8;
+  --panel-chrome: #d5dce8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-strong: var(--accent-strong);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-table-header: var(--table-header);
+  --color-row-hover: var(--row-hover);
+  --color-panel-chrome: var(--panel-chrome);
+  --font-sans: var(--font-figtree);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-figtree), "Figtree", system-ui, sans-serif;
+}
+
+a,
+button,
+select,
+summary,
+[role="button"],
+[role="link"],
+[role="tab"],
+label[for],
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input[type="checkbox"],
+input[type="radio"],
+input[type="file"] {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+.report-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(32, 33, 36, 0.04);
+}
+
+.report-panel-header {
+  background: var(--panel-chrome);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+}
+
+.report-panel-title {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+}
+
+.report-panel-desc {
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.table-head {
+  background: var(--table-header);
+  color: var(--foreground);
+}
