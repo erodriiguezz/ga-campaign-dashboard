@@ -39,7 +39,7 @@ export function PropertyPortfolio() {
     <div className="animate-fade-up px-6 py-6 lg:px-8">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-normal tracking-tight text-foreground">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             Properties
           </h1>
           <p className="mt-1 text-sm text-muted">
@@ -48,7 +48,7 @@ export function PropertyPortfolio() {
         </div>
         <Link
           href="/properties/new"
-          className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent-strong"
+          className="btn-primary px-3 py-1.5 text-sm"
         >
           Create property
         </Link>
@@ -62,7 +62,7 @@ export function PropertyPortfolio() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search properties"
-            className="w-full rounded border border-border bg-surface px-3 py-1.5 text-sm outline-none focus:border-accent focus:ring-1 focus:ring-accent"
+            className="field-control w-full px-3 py-1.5 text-sm"
           />
         </label>
         <div className="flex flex-wrap gap-1">
@@ -71,7 +71,7 @@ export function PropertyPortfolio() {
               key={filter.value}
               type="button"
               onClick={() => setStatus(filter.value)}
-              className={`rounded px-2.5 py-1 text-sm ${
+              className={`rounded px-2.5 py-1 text-sm transition ${
                 status === filter.value
                   ? "bg-accent-soft font-medium text-accent-strong"
                   : "text-muted hover:bg-sidebar-hover hover:text-foreground"
@@ -127,7 +127,7 @@ export function PropertyPortfolio() {
                     <td className="px-4 py-3">
                       <StatusBadge status={property.status} />
                     </td>
-                    <td className="px-4 py-3 tabular-nums">
+                    <td className="metric-value px-4 py-3 text-accent-strong">
                       {property.healthScore}
                     </td>
                     <td className="px-4 py-3">

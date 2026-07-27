@@ -50,8 +50,10 @@ export function getPropertiesSnapshot(): Property[] {
   return ensureMemory();
 }
 
+const serverPropertiesSnapshot = cloneSeed();
+
 export function getServerPropertiesSnapshot(): Property[] {
-  return cloneSeed();
+  return serverPropertiesSnapshot;
 }
 
 export function getPropertyFromStore(id: string): Property | null {

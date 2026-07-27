@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import { Figtree } from "next/font/google";
+import { IBM_Plex_Mono, Sora } from "next/font/google";
 import { AppShell } from "@/components/AppShell";
 import "./globals.css";
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -21,7 +28,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${figtree.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${sora.variable} ${plexMono.variable} h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <AppShell>{children}</AppShell>
       </body>

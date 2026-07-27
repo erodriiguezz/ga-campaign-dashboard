@@ -7,10 +7,10 @@ export function SourceChips({ sources }: { sources: DataSource[] }) {
       {sources.map((source) => (
         <li
           key={source.id}
-          className={`rounded border px-1.5 py-0.5 text-xs ${
+          className={`rounded border px-1.5 py-0.5 font-mono text-[11px] tracking-wide ${
             source.connected
-              ? "border-accent/30 bg-accent-soft text-accent-strong"
-              : "border-border bg-background text-muted"
+              ? "border-accent/35 bg-accent-soft text-accent-strong"
+              : "border-border bg-background/60 text-muted"
           }`}
         >
           {sourceLabel(source.id)}

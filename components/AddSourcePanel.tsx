@@ -51,7 +51,7 @@ export function AddSourcePanel({
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent-strong"
+          className="btn-primary px-3 py-1.5 text-sm"
         >
           {open ? "Close" : "Add source"}
         </button>
@@ -72,7 +72,7 @@ export function AddSourcePanel({
                   onChange={(e) =>
                     setSelected(e.target.value as DataSourceId | "")
                   }
-                  className="w-full rounded border border-border bg-surface-elevated px-3 py-2 text-sm outline-none focus:border-accent"
+                  className="field-control w-full px-3 py-2 text-sm"
                 >
                   <option value="">Select a source…</option>
                   {available.map((source) => {
@@ -93,7 +93,7 @@ export function AddSourcePanel({
               <button
                 type="button"
                 onClick={handleAdd}
-                className="rounded border border-border bg-surface-elevated px-3 py-2 text-sm font-medium hover:bg-row-hover"
+                className="btn-ghost px-3 py-2 text-sm font-medium"
               >
                 Connect source
               </button>

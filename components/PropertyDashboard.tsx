@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useEffect, useId, useMemo, useState, useTransition } from "react";
 import { AddSourcePanel } from "@/components/AddSourcePanel";
 import { SourceChips } from "@/components/SourceChips";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -31,6 +31,8 @@ const RANGES: Array<{ value: DateRangeKey; label: string }> = [
 ];
 
 function AreaChart({ series }: { series: MetricSeries | undefined }) {
+  const gradId = useId().replace(/:/g, "");
+
   if (!series || series.points.length < 2) {
     return (
       <div className="flex h-56 items-center justify-center text-sm text-muted">
@@ -67,6 +69,12 @@ function AreaChart({ series }: { series: MetricSeries | undefined }) {
         role="img"
       >
         <title>{`${series.label} over time`}</title>
+        <defs>
+          <linearGradient id={`area-${gradId}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
         {[0.25, 0.5, 0.75].map((t) => (
           <line
             key={t}
@@ -76,20 +84,22 @@ function AreaChart({ series }: { series: MetricSeries | undefined }) {
             y2={padY + t * (h - padY * 2)}
             stroke="var(--border)"
             strokeWidth={1}
+            strokeDasharray="4 6"
           />
         ))}
-        <path d={area} fill="var(--accent-soft)" opacity={0.9} />
+        <path d={area} fill={`url(#area-${gradId})`} />
         <path
           d={line}
+          className="chart-line"
           fill="none"
           stroke="var(--accent)"
-          strokeWidth={2.25}
+          strokeWidth={2.4}
           strokeLinejoin="round"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
         />
       </svg>
-      <div className="flex justify-between px-4 pt-1 text-xs text-muted">
+      <div className="flex justify-between px-4 pt-1 font-mono text-[11px] text-muted">
         <span>{series.points[0]?.date}</span>
         <span>{series.points[series.points.length - 1]?.date}</span>
       </div>
@@ -128,20 +138,20 @@ function Scorecards({
             type="button"
             onClick={() => onSelect(key)}
             className={`px-4 py-4 text-left transition ${
-              active ? "bg-accent-soft" : "hover:bg-row-hover"
+              active ? "scorecard-active" : "hover:bg-row-hover"
             }`}
           >
-            <p className="text-xs text-muted">
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
               {metric.label}
               {mode === "by_source"
                 ? ` · ${sourceLabel(metric.sourceId)}`
                 : ""}
             </p>
-            <p className="mt-1 text-2xl font-normal tabular-nums tracking-tight">
+            <p className="metric-value mt-1.5 text-2xl text-foreground">
               {formatMetricValue(latest, metric.unit)}
             </p>
             <p
-              className={`mt-1 text-xs font-medium ${
+              className={`mt-1 font-mono text-xs font-medium ${
                 positive ? "text-success" : "text-danger"
               }`}
             >
@@ -253,7 +263,7 @@ export function PropertyDashboard({
 
   return (
     <div className="animate-fade-up px-6 py-6 lg:px-8">
-      <div className="mb-1 flex flex-wrap items-center gap-2 text-sm text-muted">
+      <div className="mb-1 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
         <Link href="/" className="text-accent hover:underline">
           Home
         </Link>
@@ -264,14 +274,20 @@ export function PropertyDashboard({
       <div className="mt-2 flex flex-col gap-4 border-b border-border pb-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-normal tracking-tight">
+            <h1 className="text-2xl font-semibold tracking-tight">
               {property.name}
             </h1>
             <StatusBadge status={property.status} />
           </div>
           <p className="mt-1 text-sm text-muted">
-            {property.url.replace(/^https?:\/\//, "")} · {property.industry} ·
-            Health {property.healthScore}
+            <span className="font-mono text-xs">
+              {property.url.replace(/^https?:\/\//, "")}
+            </span>
+            {" · "}
+            {property.industry} · Health{" "}
+            <span className="metric-value text-accent-strong">
+              {property.healthScore}
+            </span>
           </p>
           <div className="mt-2">
             <SourceChips sources={property.sources} />
@@ -280,9 +296,11 @@ export function PropertyDashboard({
 
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex items-center gap-2 text-sm">
-            <span className="text-muted">Property</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+              Property
+            </span>
             <select
-              className="rounded border border-border bg-surface px-2 py-1.5 text-sm outline-none focus:border-accent"
+              className="field-control px-2 py-1.5 text-sm"
               value={property.id}
               onChange={(e) => router.push(`/properties/${e.target.value}`)}
             >
@@ -294,9 +312,11 @@ export function PropertyDashboard({
             </select>
           </label>
           <label className="flex items-center gap-2 text-sm">
-            <span className="text-muted">Date range</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+              Date range
+            </span>
             <select
-              className="rounded border border-border bg-surface px-2 py-1.5 text-sm outline-none focus:border-accent"
+              className="field-control px-2 py-1.5 text-sm"
               value={range}
               onChange={(e) => setRange(e.target.value as DateRangeKey)}
             >
@@ -317,7 +337,7 @@ export function PropertyDashboard({
       <section id="overview" className="mt-5 scroll-mt-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-medium">Overview</h2>
+            <h2 className="text-lg font-semibold tracking-tight">Overview</h2>
             <p className="text-sm text-muted">
               Combined performance across connected sources
               {isPending ? " · updating…" : ""}
@@ -337,7 +357,7 @@ export function PropertyDashboard({
                   setMode(item.value);
                   setSelectedKey(null);
                 }}
-                className={`rounded px-3 py-1 ${
+                className={`rounded px-3 py-1 transition ${
                   mode === item.value
                     ? "bg-accent-soft font-medium text-accent-strong"
                     : "text-muted hover:text-foreground"
@@ -357,13 +377,19 @@ export function PropertyDashboard({
         />
 
         <div className="report-panel mt-4 overflow-hidden">
-          <div className="report-panel-header">
-            <h3 className="report-panel-title">
-              {chartSeries?.label ?? "Metric"} over time
-            </h3>
-            <p className="report-panel-desc">
-              Select a scorecard above to change the chart series.
-            </p>
+          <div className="report-panel-header flex items-start justify-between gap-3">
+            <div>
+              <h3 className="report-panel-title">
+                {chartSeries?.label ?? "Metric"} over time
+              </h3>
+              <p className="report-panel-desc">
+                Select a scorecard above to change the chart series.
+              </p>
+            </div>
+            <span className="mt-1 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+              <span className="live-dot" aria-hidden />
+              Live series
+            </span>
           </div>
           <AreaChart series={chartSeries} />
         </div>
@@ -399,10 +425,10 @@ export function PropertyDashboard({
                         {insight.hypothesis}
                       </p>
                     </td>
-                    <td className="px-4 py-3 capitalize text-muted">
+                    <td className="px-4 py-3 font-mono text-xs uppercase tracking-wide text-muted">
                       {insight.severity}
                     </td>
-                    <td className="px-4 py-3 tabular-nums">
+                    <td className="metric-value px-4 py-3 text-accent-strong">
                       {Math.round(insight.confidence * 100)}%
                     </td>
                     <td className="px-4 py-3 max-w-xs text-muted">
@@ -442,16 +468,20 @@ export function PropertyDashboard({
                     key={item.id}
                     className="border-t border-border align-top hover:bg-row-hover"
                   >
-                    <td className="px-4 py-3 tabular-nums text-muted">
+                    <td className="metric-value px-4 py-3 text-muted">
                       {item.rank}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs">{item.page}</td>
+                    <td className="px-4 py-3 font-mono text-xs text-accent-strong">
+                      {item.page}
+                    </td>
                     <td className="px-4 py-3 max-w-xs">{item.issue}</td>
                     <td className="px-4 py-3 max-w-xs text-muted">
                       {item.recommendation}
                     </td>
-                    <td className="px-4 py-3 capitalize">{item.expectedImpact}</td>
-                    <td className="px-4 py-3 capitalize text-muted">
+                    <td className="px-4 py-3 font-mono text-xs uppercase tracking-wide">
+                      {item.expectedImpact}
+                    </td>
+                    <td className="px-4 py-3 font-mono text-xs uppercase tracking-wide text-muted">
                       {item.effort}
                     </td>
                   </tr>
@@ -495,14 +525,14 @@ export function PropertyDashboard({
                       </p>
                     </td>
                     <td className="px-4 py-3 text-muted">{campaign.channel}</td>
-                    <td className="px-4 py-3 tabular-nums text-muted">
+                    <td className="metric-value px-4 py-3 text-xs text-muted">
                       {campaign.startedAt} – {campaign.endedAt}
                     </td>
-                    <td className="px-4 py-3 tabular-nums">
+                    <td className="metric-value px-4 py-3">
                       {formatMetricValue(campaign.spend, "currency")}
                     </td>
                     <td
-                      className={`px-4 py-3 tabular-nums font-medium ${
+                      className={`metric-value px-4 py-3 font-medium ${
                         campaign.liftPercent >= 0
                           ? "text-success"
                           : "text-danger"
@@ -512,12 +542,12 @@ export function PropertyDashboard({
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className={`rounded px-1.5 py-0.5 text-xs font-medium ${
+                        className={`rounded border px-1.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wide ${
                           campaign.outcome === "worked"
-                            ? "bg-[#e6f4ea] text-success"
+                            ? "border-success/35 bg-success/10 text-success"
                             : campaign.outcome === "mixed"
-                              ? "bg-[#fef7e0] text-warning"
-                              : "bg-[#fce8e6] text-danger"
+                              ? "border-warning/35 bg-warning/10 text-warning"
+                              : "border-danger/35 bg-danger/10 text-danger"
                         }`}
                       >
                         {outcomeLabel(campaign.outcome)}

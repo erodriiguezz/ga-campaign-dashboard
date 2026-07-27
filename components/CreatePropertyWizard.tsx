@@ -112,7 +112,7 @@ export function CreatePropertyWizard() {
       </div>
 
       <div className="mt-2 mb-5">
-        <h1 className="text-2xl font-normal tracking-tight">Create property</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Create property</h1>
         <p className="mt-1 text-sm text-muted">
           Multi-step setup for a new property in the hub.
         </p>
@@ -165,7 +165,7 @@ export function CreatePropertyWizard() {
                 <input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full max-w-lg rounded border border-border bg-surface-elevated px-3 py-2 text-sm outline-none focus:border-accent focus:ring-1 focus:ring-accent"
+                  className="field-control w-full max-w-lg px-3 py-2 text-sm"
                   placeholder="Acme Store"
                 />
               </label>
@@ -174,7 +174,7 @@ export function CreatePropertyWizard() {
                 <input
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
-                  className="w-full max-w-lg rounded border border-border bg-surface-elevated px-3 py-2 text-sm outline-none focus:border-accent focus:ring-1 focus:ring-accent"
+                  className="field-control w-full max-w-lg px-3 py-2 text-sm"
                   placeholder="shop.acme.example"
                 />
               </label>
@@ -183,7 +183,7 @@ export function CreatePropertyWizard() {
                 <input
                   value={industry}
                   onChange={(e) => setIndustry(e.target.value)}
-                  className="w-full max-w-lg rounded border border-border bg-surface-elevated px-3 py-2 text-sm outline-none focus:border-accent focus:ring-1 focus:ring-accent"
+                  className="field-control w-full max-w-lg px-3 py-2 text-sm"
                   placeholder="E-commerce"
                 />
               </label>
@@ -197,7 +197,7 @@ export function CreatePropertyWizard() {
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as PropertyStatus)}
-                  className="w-full max-w-xs rounded border border-border bg-surface-elevated px-3 py-2 text-sm outline-none focus:border-accent"
+                  className="field-control w-full max-w-xs px-3 py-2 text-sm"
                 >
                   {STATUS_OPTIONS.map((option) => (
                     <option key={option} value={option}>
@@ -225,7 +225,7 @@ export function CreatePropertyWizard() {
                   value={summary}
                   onChange={(e) => setSummary(e.target.value)}
                   rows={3}
-                  className="w-full max-w-xl rounded border border-border bg-surface-elevated px-3 py-2 text-sm outline-none focus:border-accent focus:ring-1 focus:ring-accent"
+                  className="field-control w-full max-w-xl px-3 py-2 text-sm"
                   placeholder="What’s true about this property right now?"
                 />
               </label>
@@ -308,15 +308,12 @@ export function CreatePropertyWizard() {
               <button
                 type="button"
                 onClick={goBack}
-                className="rounded border border-border bg-surface-elevated px-3 py-1.5 text-sm font-medium hover:bg-row-hover"
+                className="btn-ghost px-3 py-1.5 text-sm font-medium"
               >
                 Back
               </button>
             ) : (
-              <Link
-                href="/"
-                className="rounded border border-border bg-surface-elevated px-3 py-1.5 text-sm font-medium hover:bg-row-hover"
-              >
+              <Link href="/" className="btn-ghost px-3 py-1.5 text-sm font-medium">
                 Cancel
               </Link>
             )}
@@ -326,7 +323,7 @@ export function CreatePropertyWizard() {
               <button
                 type="button"
                 onClick={goNext}
-                className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent-strong"
+                className="btn-primary px-3 py-1.5 text-sm"
               >
                 Continue
               </button>
@@ -334,7 +331,7 @@ export function CreatePropertyWizard() {
               <button
                 type="button"
                 onClick={handleCreate}
-                className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent-strong"
+                className="btn-primary px-3 py-1.5 text-sm"
               >
                 Create property
               </button>
